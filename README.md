@@ -111,6 +111,8 @@ docs/              Thesis PDF
 
 ## Hardware
 
+Schematic: [docs/hardware/schematic.pdf](docs/hardware/schematic.pdf) — KiCad as-built, verified against the assembled robot (2026-09-22) · sources in [docs/hardware/kicad/](docs/hardware/kicad/) · power tree: [docs/hardware/power_tree.png](docs/hardware/power_tree.png)
+
 | Item | Detail |
 |---|---|
 | MCU | STM32F446RE NUCLEO, 180 MHz (HSE bypass), FPU |

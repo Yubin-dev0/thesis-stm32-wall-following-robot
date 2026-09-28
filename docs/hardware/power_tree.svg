@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker>
+    <marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3b6fb6"/></marker>
+  </defs>
+  <rect width="1000" height="540" fill="#ffffff"/>
+  <text x="500" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#222">Power tree — STM32F446RE 2WD robot (as built, two supply domains, single-point common GND)</text>
+
+  <!-- Domain A -->
+  <rect x="20" y="50" width="690" height="370" rx="10" fill="#f4f7fb" stroke="#9db4d0" stroke-dasharray="6 4"/>
+  <text x="34" y="71" font-weight="bold" fill="#33547a">Domain A — Main (MCU · sensors · motor driver)</text>
+
+  <rect x="40" y="165" width="130" height="60" rx="8" fill="#ffe9e9" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="105" y="188" text-anchor="middle" font-weight="bold">2S LiPo</text>
+  <text x="105" y="205" text-anchor="middle" font-size="12">7.4 V · 1100 mAh 25C</text>
+
+  <rect x="240" y="110" width="210" height="70" rx="8" fill="#fff6dd" stroke="#b7860b" stroke-width="1.5"/>
+  <text x="345" y="132" text-anchor="middle" font-weight="bold">Buck #1 · YwRobot LM2596</text>
+  <text x="345" y="150" text-anchor="middle">5.0 V fixed · 2 A cont.</text>
+  <text x="345" y="167" text-anchor="middle" fill="#666" font-size="11">Phase 0: 4.9–5.0 V under load</text>
+
+  <line x1="170" y1="195" x2="205" y2="195" stroke="#333" stroke-width="2"/>
+  <line x1="205" y1="195" x2="205" y2="145" stroke="#333" stroke-width="2"/>
+  <line x1="205" y1="145" x2="240" y2="145" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="174" y="188" fill="#444" font-size="11">7.4 V</text>
+
+  <line x1="450" y1="145" x2="485" y2="145" stroke="#333" stroke-width="2"/>
+  <line x1="485" y1="100" x2="485" y2="355" stroke="#b7860b" stroke-width="4"/>
+  <text x="493" y="97" fill="#b7860b" font-weight="bold" font-size="12">+5 V rail · 100 µF bulk</text>
+
+  <g stroke="#333" stroke-width="2">
+    <line x1="485" y1="125" x2="508" y2="125" marker-end="url(#a)"/>
+    <line x1="485" y1="180" x2="508" y2="180" marker-end="url(#a)"/>
+    <line x1="485" y1="235" x2="508" y2="235" marker-end="url(#a)"/>
+    <line x1="485" y1="290" x2="508" y2="290" marker-end="url(#a)"/>
+    <line x1="485" y1="355" x2="508" y2="355" marker-end="url(#a)"/>
+  </g>
+  <rect x="508" y="105" width="150" height="40" rx="6" fill="#e8f1ff" stroke="#3b6fb6"/>
+  <text x="583" y="123" text-anchor="middle" font-weight="bold">NUCLEO-F446RE</text>
+  <text x="583" y="138" text-anchor="middle" font-size="10.5">5V pin (Morpho) → 3V3 LDO</text>
+  <rect x="508" y="160" width="150" height="40" rx="6" fill="#e8f1ff" stroke="#3b6fb6"/>
+  <text x="583" y="178" text-anchor="middle" font-weight="bold">HC-SR04</text>
+  <text x="583" y="193" text-anchor="middle" font-size="11">TIM3 input capture</text>
+  <rect x="508" y="215" width="150" height="40" rx="6" fill="#e8f1ff" stroke="#3b6fb6"/>
+  <text x="583" y="233" text-anchor="middle" font-weight="bold">2× FIT0450 encoders</text>
+  <text x="583" y="248" text-anchor="middle" font-size="10.5">VCC +5 V · TIM2 (L) / TIM4 (R)</text>
+  <rect x="508" y="270" width="150" height="40" rx="6" fill="#e8f1ff" stroke="#3b6fb6"/>
+  <text x="583" y="288" text-anchor="middle" font-weight="bold">TB6612FNG logic</text>
+  <text x="583" y="303" text-anchor="middle" font-size="11">JMOD +5V pin</text>
+
+  <!-- 3V3 branch -->
+  <line x1="658" y1="125" x2="685" y2="125" stroke="#3b6fb6" stroke-width="2"/>
+  <line x1="685" y1="125" x2="685" y2="355" stroke="#3b6fb6" stroke-width="2"/>
+  <line x1="685" y1="355" x2="660" y2="355" stroke="#3b6fb6" stroke-width="2" marker-end="url(#b)"/>
+  <text x="693" y="230" fill="#3b6fb6" font-size="11" font-weight="bold">+3V3</text>
+  <rect x="508" y="333" width="150" height="44" rx="6" fill="#e8f1ff" stroke="#3b6fb6"/>
+  <text x="583" y="351" text-anchor="middle" font-weight="bold">VL53L0X (I2C1)</text>
+  <text x="583" y="367" text-anchor="middle" font-size="10">VIN +5 V · 4.7k pull-ups → 3V3</text>
+
+  <!-- VM direct -->
+  <line x1="105" y1="225" x2="105" y2="350" stroke="#c0392b" stroke-width="3"/>
+  <line x1="105" y1="350" x2="240" y2="350" stroke="#c0392b" stroke-width="3" marker-end="url(#a)"/>
+  <text x="112" y="300" fill="#c0392b" font-size="11">direct,</text>
+  <text x="112" y="314" fill="#c0392b" font-size="11">unregulated 7.4 V</text>
+  <rect x="240" y="322" width="210" height="56" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="345" y="342" text-anchor="middle" font-weight="bold">TB6612FNG VIN + VCC (= VM)</text>
+  <text x="345" y="360" text-anchor="middle" font-size="10.5">AO → right · BO → left (swapped)</text>
+  <text x="345" y="373" text-anchor="middle" font-size="10" fill="#666">JMOD module: VCC is motor supply</text>
+
+  <text x="34" y="405" fill="#444" font-size="11">Motor current never passes through Buck #1. Phase 4-B: I2C errors 0/390, ToF σ 2.47 → 3.10 mm while driving.</text>
+
+  <!-- Domain B -->
+  <rect x="725" y="50" width="255" height="370" rx="10" fill="#f6f4fb" stroke="#a89ccf" stroke-dasharray="6 4"/>
+  <text x="739" y="71" font-weight="bold" fill="#5a4a8a">Domain B — Wireless telemetry</text>
+
+  <rect x="755" y="95" width="195" height="50" rx="8" fill="#ffe9e9" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="852" y="116" text-anchor="middle" font-weight="bold">6 V battery pack</text>
+  <text x="852" y="133" text-anchor="middle" font-size="11">4× AA, separate from LiPo</text>
+
+  <line x1="852" y1="145" x2="852" y2="175" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="755" y="175" width="195" height="66" rx="8" fill="#fff6dd" stroke="#b7860b" stroke-width="1.5"/>
+  <text x="852" y="196" text-anchor="middle" font-weight="bold">Buck #2 · YwRobot LM2596</text>
+  <text x="852" y="213" text-anchor="middle" font-size="12">5 V fixed · Vout not measured</text>
+  <text x="852" y="230" text-anchor="middle" fill="#a33" font-size="10.5">Vin 6 V below module rating 7–18 V</text>
+
+  <line x1="852" y1="241" x2="852" y2="272" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="755" y="272" width="195" height="50" rx="8" fill="#e8f1ff" stroke="#3b6fb6"/>
+  <text x="852" y="293" text-anchor="middle" font-weight="bold">HC-06 Bluetooth</text>
+  <text x="852" y="310" text-anchor="middle" font-size="10.5">carrier board w/ LDO · VCC 3.6–6 V</text>
+
+  <text x="739" y="348" fill="#444" font-size="10.5">Added in Phase 7 to test whether motor noise</text>
+  <text x="739" y="362" fill="#444" font-size="10.5">reached HC-06 via the rail. Drops did not fall</text>
+  <text x="739" y="376" fill="#444" font-size="10.5">→ not rail coupling. Kept for LiPo runtime.</text>
+
+  <!-- common GND -->
+  <line x1="40" y1="455" x2="960" y2="455" stroke="#222" stroke-width="3"/>
+  <text x="500" y="482" text-anchor="middle" font-weight="bold">Common GND — one jumper from Domain B to the main breadboard GND rail (star point)</text>
+  <g stroke="#222" stroke-width="1.5" stroke-dasharray="3 3">
+    <line x1="105" y1="420" x2="105" y2="455"/>
+    <line x1="345" y1="420" x2="345" y2="455"/>
+    <line x1="583" y1="420" x2="583" y2="455"/>
+    <line x1="852" y1="420" x2="852" y2="455"/>
+  </g>
+  <text x="500" y="510" text-anchor="middle" fill="#666" font-size="11">Drawn from the assembled prototype and Phase 0–7 test records, 2026-09.</text>
+</svg>
